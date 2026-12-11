@@ -2,6 +2,9 @@
 
 [English Documentation](README.en.md)
 
+> [!NOTE]
+> 本项目（包含问题排查、源码实现、系统配置与文档）由 AI 辅助生成，使用前请按需审阅相关脚本与系统配置。
+
 北通鲲鹏 20（BEITONG BTP-KP20D）手柄在 Linux 下的综合兼容性修复方案，覆盖 **USB 有线 XInput 模式**、**2.4G 接收器模式** 与 **Nintendo Switch (NS) 模式**，无需修改或重编译内核模块，可跨内核升级稳定使用。
 
 ## 解决的问题
