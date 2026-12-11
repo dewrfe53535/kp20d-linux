@@ -1,0 +1,9 @@
+[Unit]
+Description=Keep Beitong KP20D XInput interface (%i) polling active
+BindsTo=dev-input-%i.device
+After=dev-input-%i.device
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/kp20d-keepalive /dev/input/%i
+Restart=no

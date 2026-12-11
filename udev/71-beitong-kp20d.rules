@@ -1,0 +1,13 @@
+# Read Microsoft XUSB10 descriptor to keep KP20D in XInput mode.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="20bc", ATTR{idProduct}=="5159", RUN+="/usr/local/sbin/kp20d-init $env{DEVNAME}"
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="20bc", ATTR{idProduct}=="5158", RUN+="/usr/local/sbin/kp20d-init $env{DEVNAME}"
+
+# Keep KP20D XInput evdev open so xpad keeps polling EP1 IN and avoids 4s USB watchdog resets.
+ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_USB_DRIVER}=="xpad", ENV{ID_USB_VENDOR_ID}=="20bc", ENV{ID_USB_MODEL_ID}=="5158|5159", TAG+="systemd", ENV{SYSTEMD_WANTS}+="kp20d-keepalive@%k.service"
+
+# Allow the active desktop user to read NS HID reports and motion events.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="057e", ATTRS{idProduct}=="2009", ATTRS{manufacturer}=="BEITONG", TAG+="uaccess"
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="057e", ATTRS{idProduct}=="2009", ATTRS{manufacturer}=="BEITONG", TAG+="uaccess"
+
+# KP20D NS factory calibration maps each stick onto half of the evdev range.
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="BEITONG BTP-KP20D NS DONGLE", RUN+="/usr/local/sbin/kp20d-stick-range $env{DEVNAME}"
