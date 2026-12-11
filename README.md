@@ -45,7 +45,7 @@ kp20d-linux/
 ### 编译与安装
 
 ```bash
-git clone https://github.com/<your-username>/kp20d-linux.git
+git clone https://github.com/dewrfe53535/kp20d-linux.git
 cd kp20d-linux
 make
 sudo make install
